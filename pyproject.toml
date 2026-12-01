@@ -29,4 +29,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [dependency-groups]
-dev = ["pytest==9.1.1"]
+dev = [
+    "pytest==9.1.1",
+    # langgraph dev CLI: pin to a set compatible with the project's `mcp<2` constraint.
+    # Newer langgraph-api releases require mcp>=2.3, which conflicts with the runtime deps.
+    "langgraph-cli[inmem]==0.4.30",
+    "langgraph-api==0.11.4",
+    "langgraph-runtime-inmem==0.31.4",
+]
